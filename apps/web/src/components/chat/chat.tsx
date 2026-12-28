@@ -16,7 +16,8 @@ import { MENU_WORD_CLASS, menuItemClass } from '@/components/app-shell.tsx';
 import { spokenAnswer } from '@/components/chat/answer.tsx';
 import { ChatPanel } from '@/components/chat/chat-panel.tsx';
 import { cardWords, problemWords } from '@/components/chat/words.ts';
-import { MenuEnd } from '@/components/header-aside.tsx';
+import { Panda } from '@/components/deputy/panda.tsx';
+import { HeaderChat, MenuEnd } from '@/components/header-aside.tsx';
 import { ChatIcon } from '@/components/icons.tsx';
 import { useSaying } from '@/components/setup/parts.tsx';
 import { Sheet, SheetContent } from '@/components/ui/sheet.tsx';
@@ -62,7 +63,12 @@ function ChatOf({ endpoint, userId }: { endpoint: ChatEndpoint; userId: string }
   const { spoken, say } = useSaying();
   const [open, setOpen] = useState(false);
   const beside = useBeside();
+  // #1204: its button at the header's end from md up; on a phone, in the menu's bar at the foot.
   const button = useRef<HTMLButtonElement>(null);
+  const barButton = useRef<HTMLButtonElement>(null);
+  /** The button that opened it gets the focus back. */
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const focusButton = () => (opener.current ?? button.current)?.focus();
   const heading = useRef<HTMLHeadingElement>(null);
   /** Closed by a link: the page it opens takes the focus, not the button. */
   const left = useRef(false);
@@ -98,7 +104,7 @@ function ChatOf({ endpoint, userId }: { endpoint: ChatEndpoint; userId: string }
 
   const close = () => {
     setOpen(false);
-    if (beside) button.current?.focus();
+    if (beside) focusButton();
   };
 
   const panel = (
@@ -133,16 +139,45 @@ function ChatOf({ endpoint, userId }: { endpoint: ChatEndpoint; userId: string }
 
   return (
     <>
-      <MenuEnd>
+      {/* #1204: in the header, the deputy's face and "Ask your deputy" (on a phone, the face). */}
+      <HeaderChat>
         <button
           ref={button}
           type="button"
           data-chat-entry=""
           aria-expanded={open}
-          onClick={() => (open ? close() : setOpen(true))}
+          aria-label={copy.appHeader.chat}
+          onClick={(event) => {
+            opener.current = event.currentTarget;
+            if (open) close();
+            else setOpen(true);
+          }}
+          className="hidden min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface p-1 text-sm font-[650] text-ink outline-none hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:border-2 aria-expanded:border-green aria-expanded:bg-green-wash md:inline-flex md:pe-4"
+        >
+          <span
+            aria-hidden="true"
+            className="relative size-9 shrink-0 overflow-hidden rounded-full bg-paper ring-1 ring-line-soft max-[379px]:size-8"
+          >
+            <Panda className="absolute -top-0.5 left-1/2 size-14 -translate-x-1/2" />
+            <span className="absolute end-0.5 bottom-0.5 size-2.5 rounded-full border-2 border-paper bg-green" />
+          </span>
+          <span>{copy.appHeader.chat}</span>
+        </button>
+      </HeaderChat>
+      <MenuEnd>
+        <button
+          ref={barButton}
+          type="button"
+          data-chat-entry=""
+          aria-expanded={open}
+          onClick={(event) => {
+            opener.current = event.currentTarget;
+            if (open) close();
+            else setOpen(true);
+          }}
           className={cn(
             menuItemClass(),
-            'w-full cursor-pointer bg-transparent aria-expanded:border-line aria-expanded:bg-surface aria-expanded:text-ink',
+            'w-full cursor-pointer bg-transparent aria-expanded:border-line aria-expanded:bg-surface aria-expanded:text-ink md:hidden',
           )}
         >
           <ChatIcon />
@@ -170,7 +205,7 @@ function ChatOf({ endpoint, userId }: { endpoint: ChatEndpoint; userId: string }
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (left.current) focusPage();
-              else button.current?.focus();
+              else focusButton();
               left.current = false;
             }}
           >
