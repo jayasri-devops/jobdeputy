@@ -52,6 +52,12 @@
 
   --shadow-panel: 0 21px 55px rgba(55, 48, 36, 0.07);
   --shadow-control: 0 10px 21px rgba(27, 26, 24, 0.15);
+  /* #1226: reading sizes. These are the sizes everywhere by default; the public pages raise
+     them (see [data-reading-type] below). */
+  --text-read: 0.9375rem;
+  --text-read-sm: 0.8125rem;
+  --text-read-xs: 0.6875rem;
+  --text-read-2xs: 0.625rem;
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -135,4 +141,31 @@ html[data-boot-mode="night"] #boot-loader {
   --color-blue-soft: #d9def8;
   --color-muted-foreground: #706d66;
   color-scheme: light;
+}
+
+/* #1226: the public pages' reading text, one or two sizes up (body 15 → 16px on a phone and 17px
+   from 640px; secondary 12–14 → 14–15px; nothing readable under 13px), in line with other product
+   sites. Headings keep their sizes. The art inside the animations (aria-hidden) keeps its own. */
+[data-reading-type] {
+  --text-read: 1rem;
+  --text-read-sm: 0.9375rem;
+  --text-read-xs: 0.8125rem;
+  --text-read-2xs: 0.8125rem;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  @media (min-width: 40rem) {
+    --text-read: 1.0625rem;
+  }
+}
+[data-reading-type] [aria-hidden="true"] {
+  --text-read: 0.9375rem;
+  --text-read-sm: 0.8125rem;
+  --text-read-xs: 0.6875rem;
+  --text-read-2xs: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
 }

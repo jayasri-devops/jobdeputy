@@ -95,7 +95,7 @@ function VersionsScene() {
         <span
           key={company}
           className={cn(
-            'flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[0.6875rem] font-semibold text-ink shadow-sm',
+            'flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-read-xs font-semibold text-ink shadow-sm',
             i > 0 && 'opacity-80',
           )}
         >
@@ -157,7 +157,7 @@ function EditScene() {
   return (
     <div className="grid w-[78%] max-w-[250px] gap-1.5 rounded-xl border border-line-soft bg-white p-3.5 shadow-sm">
       <span className="text-xs font-bold">{text.howScenes.name}</span>
-      <span className="text-[0.625rem] font-bold tracking-[0.08em] text-green-ink">
+      <span className="text-read-2xs font-bold tracking-[0.08em] text-green-ink">
         {text.howScenes.heading}
       </span>
       <span className="h-1.5 w-full rounded-full bg-ink/10" />
@@ -401,7 +401,7 @@ export function ResumeTemplatesPage({
                   rows={10}
                   maxLength={MAX_ATS_TEXT}
                   onChange={(event) => setBody(event.target.value)}
-                  className="rounded-[14px] border border-line bg-surface px-[15px] py-3 font-mono text-[0.8125rem] leading-relaxed font-normal outline-none focus:border-green focus:bg-white"
+                  className="rounded-[14px] border border-line bg-surface px-[15px] py-3 font-mono text-read-sm leading-relaxed font-normal outline-none focus:border-green focus:bg-white"
                 />
                 <span className="text-xs font-normal text-muted-foreground">{text.editHint}</span>
               </label>

@@ -117,9 +117,7 @@ export function Journey() {
                 <h3 className="font-display text-[1.375rem] leading-tight tracking-[-0.02em] text-balance text-ink lg:min-h-[2lh]">
                   {step.title}
                 </h3>
-                <p className="text-[0.9375rem] leading-normal text-ink/70 lg:min-h-[3lh]">
-                  {step.line}
-                </p>
+                <p className="text-read leading-normal text-ink/70 lg:min-h-[3lh]">{step.line}</p>
                 <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
                   {step.chips.map((chip) => (
                     <li
@@ -140,12 +138,12 @@ export function Journey() {
       </ol>
 
       <div className="mx-auto mt-6 flex max-w-[1100px] flex-wrap items-center justify-center gap-3.5">
-        <p className="text-[0.9375rem] font-bold text-ink/70">{journey.ownKey}</p>
+        <p className="text-read font-bold text-ink/70">{journey.ownKey}</p>
         <ul className="flex flex-wrap justify-center gap-3">
           {AI_PROVIDER_LOGOS.map((logo) => (
             <li
               key={logo.name}
-              className="flex items-center gap-2 rounded-full border border-line-soft bg-white py-2 ps-3 pe-4 text-[0.9375rem] font-semibold"
+              className="flex items-center gap-2 rounded-full border border-line-soft bg-white py-2 ps-3 pe-4 text-read font-semibold"
             >
               <LogoMark logo={logo} className="size-[18px]" />
               {logo.name}
@@ -233,7 +231,7 @@ function FindScene() {
             {job}
             {index === 0 && (
               <span
-                className="j-pop rounded-full bg-green-soft px-2 py-0.5 text-[0.6875rem] font-bold text-ink"
+                className="j-pop rounded-full bg-green-soft px-2 py-0.5 text-read-xs font-bold text-ink"
                 style={{ animationDelay: '0.8s' }}
               >
                 {scenes.top3}
@@ -274,7 +272,7 @@ function ResumeScene() {
           {scenes.keywords.map((keyword, index) => (
             <span
               key={keyword}
-              className="j-pop rounded-full bg-green-soft px-1.5 py-0.5 text-[0.625rem] font-bold text-ink"
+              className="j-pop rounded-full bg-green-soft px-1.5 py-0.5 text-read-2xs font-bold text-ink"
               style={{ animationDelay: `${1.1 + index * 0.3}s` }}
             >
               {keyword}
@@ -296,7 +294,7 @@ function ResumeScene() {
         </svg>
         <span className="grid text-center leading-none">
           <span className="font-display text-lg text-ink">{scenes.match}</span>
-          <span className="text-[0.625rem] font-semibold text-ink/70">{scenes.matchLabel}</span>
+          <span className="text-read-2xs font-semibold text-ink/70">{scenes.matchLabel}</span>
         </span>
       </span>
     </div>
@@ -333,7 +331,7 @@ function FillScene() {
     <span className="grid w-[72%] max-w-[240px] gap-2 rounded-lg border border-line-soft bg-white p-4 shadow-sm">
       {scenes.fields.map((field, index) => (
         <span key={field} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-2">
-          <span className="text-[0.6875rem] font-semibold text-ink">{field}</span>
+          <span className="text-read-xs font-semibold text-ink">{field}</span>
           <span className="h-3 overflow-hidden rounded border border-line">
             <span
               className="j-write block h-full bg-green-soft"
@@ -349,7 +347,7 @@ function FillScene() {
         </span>
       ))}
       <span className="relative mt-1 justify-self-end">
-        <span className="j-press block rounded-full bg-ink px-3 py-1 text-[0.6875rem] font-bold text-paper">
+        <span className="j-press block rounded-full bg-ink px-3 py-1 text-read-xs font-bold text-paper">
           {scenes.submit}
         </span>
         <svg
@@ -374,7 +372,7 @@ function InboxScene() {
           <span
             key={email.subject}
             className={cn(
-              'flex items-center gap-2 border-line-soft px-3 py-2 text-[0.6875rem] not-first:border-t',
+              'flex items-center gap-2 border-line-soft px-3 py-2 text-read-xs not-first:border-t',
               index === 0 ? 'j-drop bg-blue-soft font-bold text-ink' : 'text-ink/80',
             )}
           >
@@ -401,10 +399,10 @@ function TrackScene() {
     <span className="grid w-[90%] max-w-[340px] grid-cols-3 gap-2">
       {scenes.stages.map((stage, index) => (
         <span key={stage} className="grid content-start gap-1.5 rounded-lg bg-white/70 p-1.5">
-          <span className="text-center text-[0.625rem] font-bold text-ink">{stage}</span>
+          <span className="text-center text-read-2xs font-bold text-ink">{stage}</span>
           <span
             className={cn(
-              'relative rounded-md border border-line-soft bg-white px-1.5 py-2 text-[0.625rem] leading-tight font-semibold text-ink shadow-sm',
+              'relative rounded-md border border-line-soft bg-white px-1.5 py-2 text-read-2xs leading-tight font-semibold text-ink shadow-sm',
               index === 2 && 'j-rise',
             )}
           >

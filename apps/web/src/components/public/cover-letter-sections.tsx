@@ -23,11 +23,11 @@ export function StrongerLines() {
             <h3 className="m-0 text-lg font-[680]">{line.title}</h3>
             <div className="grid gap-1 rounded-2xl bg-paper px-4 py-3">
               <p className="m-0 text-xs font-bold text-muted-foreground">{text.weak}</p>
-              <p className="m-0 text-[0.9375rem] text-ink/70">{line.weak}</p>
+              <p className="m-0 text-read text-ink/70">{line.weak}</p>
             </div>
             <div className="grid gap-1 rounded-2xl bg-green-wash px-4 py-3">
               <p className="m-0 text-xs font-bold text-green-ink">{text.stronger}</p>
-              <p className="m-0 text-[0.9375rem] text-ink">
+              <p className="m-0 text-read text-ink">
                 <Marked paragraph={line.stronger} />
               </p>
             </div>
@@ -54,7 +54,7 @@ export function StoryParagraphs() {
           <li key={story.title} className={`${CARD} grid-rows-[auto_auto_1fr_auto]`}>
             <h3 className="m-0 text-lg font-[680]">{story.title}</h3>
             <p className="m-0 text-sm text-muted-foreground">{story.line}</p>
-            <p className="m-0 rounded-2xl bg-paper px-4 py-3 text-[0.9375rem] leading-relaxed">
+            <p className="m-0 rounded-2xl bg-paper px-4 py-3 text-read leading-relaxed">
               <Marked paragraph={story.paragraph} />
             </p>
             <div>

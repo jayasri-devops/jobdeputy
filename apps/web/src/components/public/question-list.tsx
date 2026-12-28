@@ -41,7 +41,7 @@ export function QuestionList({
           key={question.id}
           id={question.id}
           aria-labelledby={`${question.id}-title`}
-          className="grid scroll-mt-6 grid-cols-[2rem_minmax(0,1fr)] gap-x-2 text-[0.9375rem] leading-relaxed sm:grid-cols-[2.5rem_minmax(0,1fr)]"
+          className="grid scroll-mt-6 grid-cols-[2rem_minmax(0,1fr)] gap-x-2 text-read leading-relaxed sm:grid-cols-[2.5rem_minmax(0,1fr)]"
         >
           <span
             aria-hidden="true"

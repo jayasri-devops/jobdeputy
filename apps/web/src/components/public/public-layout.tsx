@@ -45,6 +45,7 @@ export function PublicLayout({
   return (
     <div
       data-mode={mode}
+      data-reading-type=""
       className={cn(
         'relative isolate grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] overflow-x-clip bg-paper text-ink',
         // The tools follow the landing's colour flow (#602, #773): its cream shading down the page,

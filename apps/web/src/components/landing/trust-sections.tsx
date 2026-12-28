@@ -29,7 +29,7 @@ export function Faq() {
                 +
               </span>
             </summary>
-            <p className="mt-3 text-[0.9375rem] leading-normal text-ink/65">{item.answer}</p>
+            <p className="mt-3 text-read leading-normal text-ink/65">{item.answer}</p>
           </details>
         ))}
       </div>

@@ -159,7 +159,7 @@ function ToolCard({
           <span className={cn('size-2 rounded-full', dot, !done && 'motion-safe:animate-pulse')} />
           {done ? text.done : text.working}
         </span>
-        <ol className="m-0 grid min-h-[96px] list-none content-start gap-1 p-0 font-text text-[0.8125rem] tabular-nums">
+        <ol className="m-0 grid min-h-[96px] list-none content-start gap-1 p-0 font-text text-read-sm tabular-nums">
           {steps.slice(0, shown).map((step, i) => (
             <li
               key={step}
