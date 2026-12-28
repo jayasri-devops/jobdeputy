@@ -77,8 +77,8 @@ describe('the app header (#1204)', () => {
     expect(account.querySelector('img')).toBeNull();
     expect(within(account).getByText('Alex Morgan')).toBeTruthy();
     expect(within(account).getByText('Free access')).toBeTruthy();
-    // The public pages' colour fields, behind the header and the menu.
-    expect(screen.getAllByTestId('frame-fields')).toHaveLength(2);
+    // #1233: one background behind the header, the menu and the page: no colour patches of their own.
+    expect(screen.queryAllByTestId('frame-fields')).toHaveLength(0);
     // The logo opens Today, with no tagline beside the name.
     expect(header.getByRole('link', { name: 'JobDeputy' }).getAttribute('href')).toBe('/today');
     expect(header.queryByText('Your job search partner')).toBeNull();
@@ -98,6 +98,25 @@ describe('the app header (#1204)', () => {
     const account = accountButton();
     await waitFor(() => expect(account.textContent).toContain('Premium'));
     expect(header.getAllByText('Premium')).toHaveLength(1);
+  });
+
+  it('puts the app on one background: the three soft colours across the top, fading down (#1233)', async () => {
+    const { header } = await openToday();
+    // The page's frame, which holds the header, the menu and the page.
+    const frame = screen.getByRole('banner').parentElement as HTMLElement;
+    // Green, blue, orange from left to right, as the public header; token colours only.
+    expect(frame.className).toContain(
+      'linear-gradient(to_right,var(--color-green-soft),var(--color-blue-soft)_50%,var(--color-orange-soft))',
+    );
+    // Faded with paper down the window, but never to plain paper: a tint stays at the foot.
+    expect(frame.className).toContain(
+      'color-mix(in_oklab,var(--color-paper)_86%,transparent)_100%',
+    );
+    expect(frame.className).not.toContain('var(--color-paper)_100%');
+    // The header and the menu are clear over it: no colour patches of their own.
+    expect(header.queryByTestId('frame-fields')).toBeNull();
+    const menu = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(menu).queryByTestId('frame-fields')).toBeNull();
   });
 
   it('is clear at the top, and frosted once the page scrolls under it', async () => {

@@ -90,6 +90,11 @@ describe('the consent page (#238)', () => {
       '/privacy',
     );
     expect(footer.getByRole('link', { name: /^Terms/ }).getAttribute('href')).toBe('/terms');
+    // #1233: with the menu beside it, on the app's one background, as every app page.
+    expect(screen.getByRole('banner').parentElement?.className).toContain(
+      'linear-gradient(to_right,var(--color-green-soft)',
+    );
+    expect(screen.queryAllByTestId('frame-fields')).toHaveLength(0);
   });
 
   it('grants exactly what is ticked: an unticked ask is left out, an added tick is in', async () => {

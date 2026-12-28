@@ -74,6 +74,11 @@ export function SignedInLayout({
         // #857: and beside the open chat, on a wide screen (components/chat/chat.tsx).
         'grid min-h-dvh pe-[var(--chat-width,0px)] pb-[var(--menu-bar-height,0px)] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] bg-background',
         setUp && 'text-ink',
+        // #1233: the app's pages on one background: the site's three soft colours across the top,
+        // green, blue, orange (as the public header), fading slowly down the window and never quite
+        // to plain paper. Behind the header, the menu and the page alike: they have no colour of their own.
+        menu &&
+          'bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-paper)_10%,transparent)_0,color-mix(in_oklab,var(--color-paper)_55%,transparent)_35%,color-mix(in_oklab,var(--color-paper)_80%,transparent)_70%,color-mix(in_oklab,var(--color-paper)_86%,transparent)_100%),linear-gradient(to_right,var(--color-green-soft),var(--color-blue-soft)_50%,var(--color-orange-soft))] bg-fixed',
         // #473: the set-up on the sign-in pages' background: their soft shapes on paper
         // (orange-soft top right, green-soft bottom right, blue-soft bottom left).
         !report &&
@@ -99,7 +104,8 @@ export function SignedInLayout({
             'md:grid md:grid-cols-[minmax(233px,max-content)_minmax(0,1fr)] md:gap-x-0 md:px-0',
         )}
       >
-        {report && <HeaderFields />}
+        {/* #1233: not on the app's pages, which have the one background behind everything. */}
+        {report && !menu && <HeaderFields />}
         {menu ? (
           <a
             href={HOME_PAGE.path}
