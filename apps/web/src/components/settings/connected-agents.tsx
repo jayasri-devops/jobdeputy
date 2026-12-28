@@ -301,7 +301,7 @@ function Agent({
                       setTicked(next);
                       setError(null);
                     }}
-                    className="mt-1 size-[18px] shrink-0 cursor-pointer accent-green"
+                    className="m-0 size-6 shrink-0 cursor-pointer accent-green"
                   />
                   {copy.agentScopes[scope]}
                 </label>
@@ -391,7 +391,7 @@ function Choice({
         onChange={onChoose}
         aria-labelledby={`${id}-title`}
         aria-describedby={`${id}-line`}
-        className="mt-1 size-[18px] shrink-0 cursor-pointer accent-green"
+        className="m-0 size-6 shrink-0 cursor-pointer accent-green"
       />
       <span className="grid min-w-0 gap-0.5">
         <span id={`${id}-title`} className="text-[0.9375rem] font-[650]">
