@@ -184,11 +184,9 @@ describe('Your own AI key (#197, #848)', () => {
     await waitFor(() => expect(document.activeElement).toBe(title));
     expect(window.location.pathname).toBe('/settings/ai');
     expect(document.title).toBe('Your own AI key · JobDeputy');
-    // #1204: Settings opens from the account menu, so no place in the menu is marked.
+    // Its place in the menu is Settings.
     const nav = within(screen.getByRole('navigation', { name: 'Primary' }));
-    expect(nav.queryAllByRole('link').filter((link) => link.getAttribute('aria-current'))).toEqual(
-      [],
-    );
+    expect(nav.getByRole('link', { current: 'page' }).textContent).toBe('Settings');
   });
 
   it('says, in its own words, a key that won’t be taken, before sending it', async () => {

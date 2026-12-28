@@ -1805,16 +1805,11 @@ export function chatPanel(page: Page): Locator {
     .or(page.getByRole('complementary', { name, exact: true }));
 }
 
-/** #1204: Ask your deputy at the header's end from 768px; on a phone, Chat in the bar at the foot. */
+/** #1204: Ask deputy in the side menu from 768px; on a phone, Chat in the bar at the foot. */
 export const chatButton = (page: Page) =>
   page
-    .getByRole('banner')
-    .getByRole('button', { name: 'Ask your deputy', exact: true })
-    .or(
-      page
-        .getByRole('navigation', { name: 'Primary' })
-        .getByRole('button', { name: 'Chat', exact: true }),
-    )
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('button', { name: /^(Ask deputy|Chat)$/ })
     .filter({ visible: true });
 
 export async function openChat(page: Page) {
@@ -2282,7 +2277,16 @@ async function toFirstJobs(page: Page) {
 }
 
 /** A place in the menu (#853): beside the page, or on a phone the bar at the bottom. */
-export async function openPlace(page: Page, name: 'Today' | 'Jobs' | 'Applications' | 'You') {
+export async function openPlace(
+  page: Page,
+  name: 'Today' | 'Jobs' | 'Applications' | 'Résumés' | 'You',
+) {
+  // #1204: the profile is in the account menu.
+  if (name === 'You') {
+    await openAccountMenu(page);
+    await page.getByRole('menuitem', { name: 'Profile', exact: true }).click();
+    return;
+  }
   await page
     .getByRole('navigation', { name: 'Primary' })
     .getByRole('link', { name, exact: true })
@@ -2321,13 +2325,9 @@ async function openSetting(page: Page, name: 'AI assistants' | 'Your own AI key'
     .click();
 }
 
-/** You's Résumés tab (#853). */
+/** Résumés, a place in the menu (#1204). */
 export async function openResumes(page: Page) {
-  await openPlace(page, 'You');
-  await page
-    .getByRole('navigation', { name: 'You', exact: true })
-    .getByRole('link', { name: 'Résumés' })
-    .click();
+  await openPlace(page, 'Résumés');
 }
 
 /** A tab of Jobs (#52), from the tab row; Applications, a place of its own, from the menu (#853). */

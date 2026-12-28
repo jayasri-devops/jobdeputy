@@ -73,31 +73,32 @@ for (const premium of [false, true]) {
     const header = page.getByRole('banner');
     const width = page.viewportSize()?.width ?? 0;
     // #1204: the prototype's header: the brand, search (a box from 768px, else its button), the
-    // account menu, and from 768px Ask your deputy at its end. Settings, Report a problem and Sign
-    // out are in the account menu, not beside it.
+    // bell and the account menu. Settings, Report a problem and Sign out are in the menus, not
+    // beside them, and so is the chat.
     const narrow = width < 768;
     const search = narrow
       ? header.getByRole('button', { name: 'Search jobs' })
-      : header.getByRole('searchbox', { name: 'Search jobs' });
+      : header.getByRole('combobox', { name: 'Search jobs' });
     const account = header.getByRole('button', { name: /account menu$/ });
-    for (const gone of ['Sign out', 'Report a problem']) {
+    for (const gone of ['Sign out', 'Report a problem', 'Ask deputy']) {
       await expect(header.getByRole('button', { name: gone })).toHaveCount(0);
     }
     await expect(header.getByRole('link', { name: 'Settings' })).toHaveCount(0);
-    const parts = [header.getByText('Your job search partner'), search, account];
+    const bell = header.getByRole('button', { name: /^Notifications/ });
+    const parts = [header.getByText('Deputy', { exact: true }), search, bell, account];
     // #1204: the plan is said in the account button, Premium there for a Premium account.
     if (premium) await expect(account).toContainText('Premium');
-    const brand = await header.locator('img').boundingBox();
+    const brand = await header.locator('img').first().boundingBox();
     if (!brand) throw new Error('The header has no logo.');
-    // The lock-up is whole: the logo at its full size (Firefox says 61.999996).
-    expect(brand.width).toBeCloseTo(62, 2);
+    // The lock-up is whole: the logo at its full size (Firefox says a hair less).
+    expect(brand.width).toBeCloseTo(56, 2);
     const middle = brand.y + brand.height / 2;
     let end = brand.x + brand.width;
     for (const part of parts) {
       await expect(part).toBeVisible();
       const box = await part.boundingBox();
       if (!box) throw new Error('A part of the header has no box.');
-      // On the logo's row (the tagline is the lower of the brand's two lines), after the part before.
+      // On the logo's row (the name stands a little lower than its middle), after the part before.
       expect(Math.abs(box.y + box.height / 2 - middle)).toBeLessThan(brand.height / 2);
       expect(box.x).toBeGreaterThanOrEqual(end);
       end = box.x + box.width;
@@ -141,10 +142,10 @@ test('the bar at the bottom of a phone holds every place, and hides nothing', as
       if (large) await doubleText(page);
       await goTo(page, '/matches', 'The best jobs at each company.');
       const links = bar.getByRole('link');
-      await expect(links).toHaveText(['Today', 'Jobs', 'Applications', 'You']);
+      await expect(links).toHaveText(['Today', 'Jobs', 'Applications', 'Résumés']);
       // #855: every place's word is on the screen, whole; only with the text at 200% are there icons
       // alone, the words still their names.
-      for (const name of ['Today', 'Jobs', 'Applications', 'You']) {
+      for (const name of ['Today', 'Jobs', 'Applications', 'Résumés']) {
         await expect(bar.getByRole('link', { name, exact: true })).toBeVisible();
         const word = await boxOf(bar.getByText(name, { exact: true }));
         if (large) expect(word.width).toBeLessThanOrEqual(1 + PIXEL);
@@ -275,11 +276,14 @@ test('the menu is beside the page from 768px, as tall as the window, and Setting
   expect(bar.bottom).toBeGreaterThanOrEqual(720 - PIXEL);
   expect(bar.y).toBeGreaterThanOrEqual(header.bottom - PIXEL);
   await openSettings(page);
-  // #1204: Settings is no longer at the menu's foot, nor the chat among its places.
-  await expect(menu(page).getByRole('link', { name: 'Settings' })).toHaveCount(0);
+  // #1204: Settings is at the menu's foot too, marked while it is open.
+  await expect(menu(page).getByRole('link', { name: 'Settings' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await expect(menu(page).getByRole('button', { name: 'Chat' })).toBeHidden();
   const [places, main] = await Promise.all([
-    boxOf(menu(page).getByRole('link', { name: 'You' })),
+    boxOf(menu(page).getByRole('link', { name: 'Résumés' })),
     boxOf(page.getByRole('main')),
   ]);
   expect(places.right).toBeLessThanOrEqual(main.x + PIXEL);
@@ -295,4 +299,39 @@ test('the menu is beside the page from 768px, as tall as the window, and Setting
   await expect(remove).toBeFocused();
   await expect(page.getByText('Read from your résumé: check it').first()).toBeAttached();
   await expect(remove.getByRole('button', { name: 'Delete account' })).toBeInViewport({ ratio: 1 });
+});
+
+// #1204: the header scrolled away, and the menu's foot was under the window's in a short one.
+test('the header and the side menu stay while the page scrolls, and Report a problem opens from the menu (#1204)', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await showScreen(page, {
+    name: 'header-stays',
+    path: '/',
+    open: 'Get started free',
+    still: true,
+    steps: toJobs,
+  });
+  const header = page.getByRole('banner');
+  for (const { width, height } of [
+    { width: 390, height: 640 },
+    { width: 1280, height: 600 },
+  ]) {
+    await test.step(`${width}px`, async () => {
+      await page.setViewportSize({ width, height });
+      await goTo(page, '/profile', 'What your deputy knows about you.');
+      await page.evaluate(() => window.scrollTo(0, 300));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+      expect(Math.abs((await boxOf(header)).y)).toBeLessThanOrEqual(PIXEL);
+    });
+  }
+  // The menu starts under the header and ends at the window's foot, its own last row in reach.
+  const [side, top] = await Promise.all([boxOf(menu(page)), boxOf(header)]);
+  expect(Math.abs(side.y - top.bottom)).toBeLessThanOrEqual(PIXEL);
+  expect(side.bottom).toBeLessThanOrEqual(600 + PIXEL);
+  await expect(menu(page).locator('img')).toBeVisible();
+  await menu(page).getByRole('button', { name: 'Report a problem' }).click();
+  await expect(page.getByRole('dialog', { name: 'Report a problem' })).toBeVisible();
+  await expectNoAccessibilityViolations(page);
 });
