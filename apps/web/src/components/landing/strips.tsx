@@ -71,11 +71,11 @@ export function IntegrationsStrip() {
                 style={chipColours(edgeColour(logo?.color))}
                 className="grid gap-0.5 rounded-2xl border-2 border-line-soft bg-white px-3.5 pt-1.5 pb-2 shadow-[0_8px_22px_rgba(55,48,36,0.10)]"
               >
-                <span className="flex items-center gap-1.5 text-[0.8125rem] font-semibold whitespace-nowrap text-ink">
+                <span className="flex items-center gap-1.5 text-read-sm font-semibold whitespace-nowrap text-ink">
                   {logo && <LogoMark logo={logo} className="size-4" />}
                   {app}
                 </span>
-                <span className="font-display text-[0.9rem] whitespace-nowrap text-ink italic">
+                <span className="font-display text-read whitespace-nowrap text-ink italic">
                   “{ask}”
                 </span>
               </span>
@@ -115,13 +115,13 @@ export function CompaniesStrip() {
                 <span className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-ink">
                     {logo && <LogoMark logo={logo} className="size-4" />}
-                    <span className="text-[0.9375rem] font-semibold tracking-[-0.015em] whitespace-nowrap">
+                    <span className="text-read font-semibold tracking-[-0.015em] whitespace-nowrap">
                       {company}
                     </span>
                   </span>
                   <span
                     className={cn(
-                      'rounded-full px-2 py-0.5 text-[0.6875rem] font-bold whitespace-nowrap tabular-nums',
+                      'rounded-full px-2 py-0.5 text-read-xs font-bold whitespace-nowrap tabular-nums',
                       fit >= 85 ? 'bg-green-soft text-ink' : 'bg-paper-deep text-ink-soft',
                     )}
                   >

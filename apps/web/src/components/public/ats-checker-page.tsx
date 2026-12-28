@@ -409,7 +409,7 @@ function Report({
                     {index + 1}
                   </span>
                   <div className="grid gap-0.5 text-sm">
-                    <span className="text-[0.9375rem] font-[680]">{issue}</span>
+                    <span className="text-read font-[680]">{issue}</span>
                     <span>
                       <span className="text-muted-foreground">{text.why}: </span>
                       {why}
@@ -712,12 +712,12 @@ function JobScene() {
         {['TypeScript', 'React', 'AWS'].map((k) => (
           <span
             key={k}
-            className="rounded-full bg-green-wash px-2 py-0.5 text-[0.6875rem] font-semibold text-green-ink"
+            className="rounded-full bg-green-wash px-2 py-0.5 text-read-xs font-semibold text-green-ink"
           >
             ✓ {k}
           </span>
         ))}
-        <span className="rounded-full border border-danger-ink/40 px-2 py-0.5 text-[0.6875rem] font-semibold text-danger-ink">
+        <span className="rounded-full border border-danger-ink/40 px-2 py-0.5 text-read-xs font-semibold text-danger-ink">
           ✗ Kubernetes
         </span>
       </span>
@@ -729,7 +729,7 @@ function JobScene() {
 function SeesScene() {
   const scenes = text.howScenes;
   return (
-    <div className="grid w-[84%] max-w-[280px] gap-1 rounded-xl border border-line-soft bg-white p-3 font-mono text-[0.6875rem] shadow-sm">
+    <div className="grid w-[84%] max-w-[280px] gap-1 rounded-xl border border-line-soft bg-white p-3 font-mono text-read-xs shadow-sm">
       <span className="mb-1 font-sans text-xs font-bold">{scenes.sees}</span>
       {scenes.lines.map((line) =>
         line === 'Expertise' ? (
@@ -1017,7 +1017,7 @@ export function AtsCheckerPage({
                 value={job}
                 onChange={(e) => setJob(e.target.value)}
                 placeholder={text.jobPlaceholder}
-                className="min-h-24 w-full rounded-[14px] border border-line bg-surface px-[15px] py-3 text-[0.9375rem] outline-none placeholder:text-muted-foreground focus:border-green focus:bg-white focus:shadow-[0_0_0_4px_var(--color-green-wash)]"
+                className="min-h-24 w-full rounded-[14px] border border-line bg-surface px-[15px] py-3 text-read outline-none placeholder:text-muted-foreground focus:border-green focus:bg-white focus:shadow-[0_0_0_4px_var(--color-green-wash)]"
               />
             </div>
             {checking && <AgentLog label={text.log.label} lines={log} still={still} />}

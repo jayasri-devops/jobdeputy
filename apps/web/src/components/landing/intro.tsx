@@ -283,7 +283,7 @@ export function Intro() {
                 {phase === 'done' ? intro.statusDone : intro.status}
               </span>
             </p>
-            <ol className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-1 p-0 text-xs text-ink-soft sm:text-[0.8125rem]">
+            <ol className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-1 p-0 text-xs text-ink-soft sm:text-read-sm">
               {intro.steps.map((label, index) => (
                 <li
                   key={label}
@@ -294,7 +294,7 @@ export function Intro() {
                 >
                   <span
                     className={cn(
-                      'grid size-4 shrink-0 place-items-center rounded-full text-[0.625rem] font-bold',
+                      'grid size-4 shrink-0 place-items-center rounded-full text-read-2xs font-bold',
                       index < steps ? 'bg-green text-white' : 'border border-line text-transparent',
                     )}
                   >
@@ -331,10 +331,10 @@ export function Intro() {
                       PDF
                     </span>
                     <span className="grid min-w-0 leading-tight">
-                      <span className="truncate text-[0.6875rem] font-semibold text-ink">
+                      <span className="truncate text-read-xs font-semibold text-ink">
                         {row.resume}
                       </span>
-                      <span className="text-[0.625rem] text-ink-soft">{row.sent}</span>
+                      <span className="text-read-2xs text-ink-soft">{row.sent}</span>
                     </span>
                   </span>
                   <span
@@ -422,7 +422,7 @@ function MessItem({
     // A real browser tab with the page open under it: the site's icon, the job, its details.
     return (
       <span className="intro-tilt block w-[140px] overflow-hidden rounded-lg border border-line-soft bg-white shadow-[0_8px_20px_rgba(55,48,36,0.12)] sm:w-[172px]">
-        <span className="flex items-center gap-1.5 bg-paper-deep px-2 py-1 text-[0.5625rem] font-semibold text-ink-soft sm:text-[0.625rem]">
+        <span className="flex items-center gap-1.5 bg-paper-deep px-2 py-1 text-[0.5625rem] font-semibold text-ink-soft sm:text-read-2xs">
           {flag === 'loading' ? (
             <span className="size-3 shrink-0 animate-spin rounded-full border-2 border-line border-t-blue" />
           ) : (
@@ -439,10 +439,10 @@ function MessItem({
           <span className="ms-auto text-ink/30">×</span>
         </span>
         <span className="grid gap-0.5 px-2 py-1.5">
-          <span className="truncate text-[0.6875rem] font-semibold text-ink sm:text-xs">
+          <span className="truncate text-read-xs font-semibold text-ink sm:text-xs">
             {item.title}
           </span>
-          <span className="flex items-center justify-between gap-1 text-[0.5625rem] text-ink-soft sm:text-[0.625rem]">
+          <span className="flex items-center justify-between gap-1 text-[0.5625rem] text-ink-soft sm:text-read-2xs">
             <span className="truncate">{meta}</span>
             {flag && flag !== 'loading' && (
               <span
@@ -467,7 +467,7 @@ function MessItem({
   }
   if (item.kind === 'file')
     return (
-      <span className="intro-tilt flex items-center gap-1.5 rounded-md border border-line-soft bg-paper-deep px-2 py-1 text-[0.625rem] font-semibold text-ink-soft shadow-[0_6px_16px_rgba(55,48,36,0.10)] sm:text-[0.6875rem]">
+      <span className="intro-tilt flex items-center gap-1.5 rounded-md border border-line-soft bg-paper-deep px-2 py-1 text-read-2xs font-semibold text-ink-soft shadow-[0_6px_16px_rgba(55,48,36,0.10)] sm:text-read-xs">
         <span className="grid h-4 w-3 place-items-center rounded-[2px] bg-danger-ink text-[0.4375rem] font-bold text-paper">
           PDF
         </span>
@@ -485,13 +485,13 @@ function MessItem({
     );
   if (item.kind === 'more')
     return (
-      <span className="intro-tilt block rounded-full border border-line-soft bg-white px-3 py-1 text-[0.6875rem] font-bold whitespace-nowrap text-ink-soft shadow-[0_6px_16px_rgba(55,48,36,0.10)] sm:text-xs">
+      <span className="intro-tilt block rounded-full border border-line-soft bg-white px-3 py-1 text-read-xs font-bold whitespace-nowrap text-ink-soft shadow-[0_6px_16px_rgba(55,48,36,0.10)] sm:text-xs">
         {item.title}
       </span>
     );
   if (item.kind === 'expired')
     return (
-      <span className="intro-tilt intro-shake block rounded-lg bg-orange-soft px-3 py-1.5 text-[0.6875rem] font-bold text-danger-ink shadow-[0_6px_16px_rgba(55,48,36,0.10)]">
+      <span className="intro-tilt intro-shake block rounded-lg bg-orange-soft px-3 py-1.5 text-read-xs font-bold text-danger-ink shadow-[0_6px_16px_rgba(55,48,36,0.10)]">
         {item.title}
       </span>
     );

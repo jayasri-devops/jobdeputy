@@ -8,7 +8,7 @@ type Block = (typeof copy.botPage.sections)[number]['blocks'][number];
 
 /** As the connect page's values: a code field on the surface, wrapping anywhere on a phone. */
 const CODE_CLASS =
-  'm-0 rounded-[14px] border border-line bg-surface-strong px-[15px] py-2.5 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-ink wrap-anywhere';
+  'm-0 rounded-[14px] border border-line bg-surface-strong px-[15px] py-2.5 font-mono text-read-sm leading-relaxed whitespace-pre-wrap text-ink wrap-anywhere';
 
 /** A block's text with its links: `{email}` the support address, `{source}` the code. */
 function withLinks(text: string): ReactNode[] {
@@ -56,7 +56,7 @@ export function BotPage() {
   return (
     <>
       <PageIntro id="bot-title" eyebrow={text.eyebrow} title={text.title} intro={text.intro} />
-      <div className="grid max-w-[72ch] gap-2 text-[0.9375rem] leading-relaxed">
+      <div className="grid max-w-[72ch] gap-2 text-read leading-relaxed">
         <p className="m-0">{text.userAgentLine}</p>
         <pre className={CODE_CLASS}>{CRAWLER_USER_AGENT}</pre>
       </div>

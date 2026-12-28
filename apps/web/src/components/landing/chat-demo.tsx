@@ -194,7 +194,7 @@ function ChatScreen({
       </div>
       {/* A fixed height, the tallest chat's at each width, so the card never grows and shrinks as a
           chat fills and the next one starts. */}
-      <div className="flex h-[490px] flex-col gap-1.5 overflow-hidden p-3 text-left text-[0.8125rem] min-[380px]:h-[425px] sm:h-[345px] sm:p-4">
+      <div className="flex h-[490px] flex-col gap-1.5 overflow-hidden p-3 text-left text-read-sm min-[380px]:h-[425px] sm:h-[345px] sm:p-4">
         <p
           className={
             cli ? 'self-start text-xs' : 'max-w-[85%] self-end rounded-2xl rounded-br-md px-4 py-2'
@@ -232,7 +232,7 @@ function ChatScreen({
         )}
 
         {/* One line per tool call: running, then done with what it did and how long it took. */}
-        <ul className="grid gap-0.5 font-mono text-[0.6875rem]">
+        <ul className="grid gap-0.5 font-mono text-read-xs">
           {chat.steps.map((step, i) => {
             const start = STEP_AT + i * STEP_GAP;
             if (t < start) return null;
@@ -293,7 +293,7 @@ function ChatScreen({
               <span className="text-xs font-semibold" style={{ color: theme.replyText }}>
                 {chat.reply}
               </span>
-              <span className="text-[0.6875rem]" style={{ color: theme.muted }}>
+              <span className="text-read-xs" style={{ color: theme.muted }}>
                 {demo.approvalLine}
               </span>
             </span>
@@ -337,11 +337,11 @@ function Result({
             <li key={role} className="chat-in flex items-center gap-2" style={pop(i)}>
               <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="truncate font-semibold">{role}</span>
-                <span className="truncate text-[0.6875rem]" style={{ color: muted }}>
+                <span className="truncate text-read-xs" style={{ color: muted }}>
                   {where}
                 </span>
               </span>
-              <span className="rounded-full bg-green-soft px-2 py-0.5 text-[0.6875rem] font-bold text-ink">
+              <span className="rounded-full bg-green-soft px-2 py-0.5 text-read-xs font-bold text-ink">
                 {fit}
               </span>
             </li>
@@ -371,7 +371,7 @@ function Result({
     // Claude: a document, its lines arriving one by one.
     case 2:
       return (
-        <div className="grid gap-1 rounded-lg bg-white px-3 py-2 font-display text-[0.8125rem] text-ink shadow-sm">
+        <div className="grid gap-1 rounded-lg bg-white px-3 py-2 font-display text-read-sm text-ink shadow-sm">
           {rows.map(([line], i) =>
             shown(i) ? (
               <p key={line} className="chat-in">
@@ -406,7 +406,7 @@ function Result({
               <span className="flex-1">{field}</span>
               <span
                 className={cn(
-                  'rounded-full px-2 py-0.5 text-[0.6875rem] font-bold',
+                  'rounded-full px-2 py-0.5 text-read-xs font-bold',
                   state === demo.chats[4]?.result.rows[0]?.[1]
                     ? 'bg-green-soft text-ink'
                     : 'bg-orange-soft text-danger-ink',
@@ -432,7 +432,7 @@ function Result({
               style={pop(i)}
             >
               <span className="font-display text-2xl leading-none">{n}</span>
-              <span className="text-[0.6875rem] font-semibold">{stage}</span>
+              <span className="text-read-xs font-semibold">{stage}</span>
             </div>
           ))}
         </div>
@@ -440,7 +440,7 @@ function Result({
     // Claude Code: the crawl's report, with a progress bar.
     default:
       return (
-        <div className="grid gap-1 font-mono text-[0.6875rem]">
+        <div className="grid gap-1 font-mono text-read-xs">
           <p>
             <span style={{ color: muted }}>[</span>
             <span className="text-green">{'█'.repeat(Math.min(20, Math.floor(t / 40)))}</span>

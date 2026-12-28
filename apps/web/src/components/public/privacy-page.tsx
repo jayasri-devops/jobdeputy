@@ -91,7 +91,7 @@ function PolicyPage({ text, id }: { text: PolicyText; id: string }) {
       <p className="m-0 text-sm text-muted-foreground italic">
         {fill(text.updated, { date: text.date })}
       </p>
-      <div className="grid max-w-[68ch] gap-3 text-[0.9375rem] leading-relaxed">
+      <div className="grid max-w-[68ch] gap-3 text-read leading-relaxed">
         {text.lead.map((paragraph) => (
           <p key={paragraph} className="m-0">
             {withLinks(paragraph)}
@@ -100,7 +100,7 @@ function PolicyPage({ text, id }: { text: PolicyText; id: string }) {
       </div>
       <section
         aria-labelledby={`${id}-summary-title`}
-        className="grid max-w-[68ch] gap-3 rounded-2xl border border-line bg-surface-strong p-5 text-[0.9375rem] leading-relaxed sm:p-6"
+        className="grid max-w-[68ch] gap-3 rounded-2xl border border-line bg-surface-strong p-5 text-read leading-relaxed sm:p-6"
       >
         <h2 id={`${id}-summary-title`} className={SECTION_TITLE_CLASS}>
           {text.summaryTitle}

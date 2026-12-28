@@ -71,7 +71,7 @@ function SetupCard({ ticking }: { ticking: boolean }) {
         'shadow-[0_14px_28px_color-mix(in_oklab,var(--color-ink)_10%,transparent)]',
       )}
     >
-      <strong className="mb-0.5 block text-[0.625rem] tracking-[0.08em] uppercase">
+      <strong className="mb-0.5 block text-read-2xs tracking-[0.08em] uppercase">
         {stage.setupCardTitle}
       </strong>
       {stage.setupRows.map((row, index) => (

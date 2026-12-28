@@ -434,6 +434,7 @@ export function Landing({ failed }: { failed?: AuthErrorKind }) {
           minmax(0,1fr) columns keep wide content from widening the page. */}
       <div
         data-mode={mode}
+        data-reading-type=""
         className="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] bg-paper text-ink"
       >
         <SiteHeader auth={auth} toggle={<DayNightToggle mode={mode} onToggle={toggleMode} />} />

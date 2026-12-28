@@ -100,7 +100,7 @@ function WrittenScene() {
   return (
     <div className="grid w-full gap-1.5 rounded-lg bg-white p-2.5 shadow-sm">
       {/* Wraps the tag under the greeting in a narrow card, never the greeting itself. */}
-      <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[0.6875rem] font-semibold text-ink">
+      <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-read-xs font-semibold text-ink">
         <span className="whitespace-nowrap">{text.moreScenes.letter}</span>
         <span className="rounded-full bg-green-wash px-1.5 whitespace-nowrap text-green-ink">
           {text.moreScenes.written}
@@ -405,7 +405,7 @@ export function CoverLetterPage({
               value={job}
               onChange={(e) => setJob(e.target.value)}
               placeholder={text.jobPlaceholder}
-              className="min-h-24 w-full rounded-[14px] border border-line bg-surface px-[15px] py-3 text-[0.9375rem] outline-none placeholder:text-muted-foreground focus:border-green focus:bg-white focus:shadow-[0_0_0_4px_var(--color-green-wash)]"
+              className="min-h-24 w-full rounded-[14px] border border-line bg-surface px-[15px] py-3 text-read outline-none placeholder:text-muted-foreground focus:border-green focus:bg-white focus:shadow-[0_0_0_4px_var(--color-green-wash)]"
             />
             {error && resume && (
               <p role="alert" className="m-0 text-sm font-[620] text-danger-ink">
@@ -532,7 +532,7 @@ export function CoverLetterPage({
                     const next = event.target.value;
                     setBody((now) => typed(now, next));
                   }}
-                  className="rounded-[14px] border border-line bg-surface px-[15px] py-3 text-[0.9375rem] leading-relaxed font-normal outline-none focus:border-green focus:bg-white"
+                  className="rounded-[14px] border border-line bg-surface px-[15px] py-3 text-read leading-relaxed font-normal outline-none focus:border-green focus:bg-white"
                 />
                 <span className="text-xs font-normal text-muted-foreground">{text.editHint}</span>
               </label>

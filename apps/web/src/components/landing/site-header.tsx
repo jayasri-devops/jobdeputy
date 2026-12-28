@@ -99,7 +99,7 @@ export function SiteHeader({
             {SECTIONS.map((id) => {
               const current = inView === id ? 'location' : undefined;
               const look = cn(
-                'inline-flex min-h-11 items-center rounded-[15px] px-4 text-[0.9375rem] font-bold transition-colors duration-180 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
+                'inline-flex min-h-11 items-center rounded-[15px] px-4 text-read font-bold transition-colors duration-180 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
                 night
                   ? 'text-paper hover:bg-white/10'
                   : inView === id

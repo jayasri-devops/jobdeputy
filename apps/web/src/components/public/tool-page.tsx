@@ -386,7 +386,7 @@ export function AgentLog({
   return (
     <ol
       aria-label={label}
-      className="m-0 grid list-none gap-2 rounded-[18px] bg-ink p-4 font-mono text-[0.8125rem] text-paper/90"
+      className="m-0 grid list-none gap-2 rounded-[18px] bg-ink p-4 font-mono text-read-sm text-paper/90"
     >
       {lines.slice(0, shown).map((line, i) => {
         const doing = i === shown - 1 && !still;
@@ -886,7 +886,7 @@ export function HowSteps({
                 <h3 className="m-0 font-display text-[1.375rem] leading-tight font-normal tracking-[-0.02em]">
                   {step.title}
                 </h3>
-                <p className="m-0 text-[0.9375rem] text-ink/70">{step.line}</p>
+                <p className="m-0 text-read text-ink/70">{step.line}</p>
                 <ul className="m-0 mt-auto flex list-none flex-wrap gap-1.5 p-0 pt-1">
                   {step.chips.map((chip) => (
                     <li
@@ -928,7 +928,7 @@ function MoreScene({ index, scenes }: { index: number; scenes: MoreText['moreSce
           <span
             key={role}
             className={cn(
-              'flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[0.6875rem] font-semibold text-ink shadow-sm',
+              'flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-read-xs font-semibold text-ink shadow-sm',
               i > 0 && 'opacity-80',
             )}
           >
@@ -950,7 +950,7 @@ function MoreScene({ index, scenes }: { index: number; scenes: MoreText['moreSce
           91
         </div>
         <div className="grid flex-1 gap-1">
-          <span className="text-[0.6875rem] font-bold text-ink">{scenes.tailored}</span>
+          <span className="text-read-xs font-bold text-ink">{scenes.tailored}</span>
           <span className="h-1.5 rounded-full bg-ink/10" />
           <span className="h-1.5 w-3/4 rounded-full bg-green/40" />
         </div>
@@ -961,7 +961,7 @@ function MoreScene({ index, scenes }: { index: number; scenes: MoreText['moreSce
     <div className="grid w-full gap-1.5 rounded-lg bg-white p-2.5 shadow-sm">
       <span className="h-2 rounded bg-ink/10" />
       <span className="h-2 w-4/5 rounded bg-ink/10" />
-      <span className="mt-1 justify-self-end rounded-full bg-ink px-3 py-1 text-[0.6875rem] font-bold text-paper">
+      <span className="mt-1 justify-self-end rounded-full bg-ink px-3 py-1 text-read-xs font-bold text-paper">
         {scenes.submit}
       </span>
     </div>
@@ -1021,7 +1021,7 @@ export function DeputyMore({
       />
       <div className="grid content-start gap-4">
         {/* The landing's heading sizes, left-aligned on the dark band. */}
-        <p className="m-0 text-xs font-bold tracking-[0.08em] text-orange uppercase sm:text-[0.8125rem]">
+        <p className="m-0 text-xs font-bold tracking-[0.08em] text-orange uppercase sm:text-read-sm">
           {text.moreEyebrow}
         </p>
         <h2
@@ -1128,7 +1128,7 @@ export function ToolFaq({
               +
             </span>
           </summary>
-          <p className="mt-3 mb-0 text-[0.9375rem] leading-normal text-ink/65">{answer}</p>
+          <p className="mt-3 mb-0 text-read leading-normal text-ink/65">{answer}</p>
         </details>
       ))}
     </section>

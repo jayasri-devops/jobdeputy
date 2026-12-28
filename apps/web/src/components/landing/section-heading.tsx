@@ -33,7 +33,7 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            'flex items-center gap-2.5 text-xs font-bold tracking-[0.08em] uppercase sm:text-[0.8125rem]',
+            'flex items-center gap-2.5 text-xs font-bold tracking-[0.08em] uppercase sm:text-read-sm',
             // Ink, not green: the page's colour washes drift behind it, and green fell under AA there (#778).
             dark ? 'text-orange' : 'text-ink',
           )}

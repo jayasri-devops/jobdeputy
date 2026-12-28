@@ -26,6 +26,13 @@ describe('cn', () => {
     expect(names('ease')).toEqual(['settle', 'spring']);
   });
 
+  it('keeps a reading size beside a colour, and lets a later size replace it (#1226)', () => {
+    expect(cn('text-read-xs sm:text-read', 'text-ink-soft')).toBe(
+      'text-read-xs sm:text-read text-ink-soft',
+    );
+    expect(cn('text-read-sm', 'text-read')).toBe('text-read');
+  });
+
   it('keeps classes from different groups', () => {
     expect(cn('font-display', 'font-semibold', 'text-muted-foreground', 'text-sm')).toBe(
       'font-display font-semibold text-muted-foreground text-sm',
