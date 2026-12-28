@@ -7,7 +7,6 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react';
-import { MenuFields } from '@/components/frame-fields.tsx';
 import {
   BriefcaseIcon,
   ClipboardIcon,
@@ -169,7 +168,6 @@ export function AppNav({
         'md:isolate md:sticky md:top-(--header-offset,var(--header-height)) md:flex md:max-h-[calc(100dvh-var(--header-offset,var(--header-height)))] md:overflow-y-auto md:min-h-[calc(100dvh-var(--header-offset,var(--header-height)))] md:flex-col md:justify-between md:gap-6 md:self-start md:px-3 md:py-[21px] md:[@media(max-height:819px)]:gap-3 md:[@media(max-height:819px)]:py-3',
       )}
     >
-      <MenuFields />
       {/* Phones: one row of equal columns, a longer word taking the room it needs. #855: where the
           text is so large (200%) that the four words don't fit, their icons alone, larger, the
           words still read out: never wider than the screen, no word broken. #857: a fifth, the
