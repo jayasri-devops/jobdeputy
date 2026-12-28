@@ -253,24 +253,17 @@ test('a very long word stays inside the panel', async ({ page }) => {
 test('on a wide screen it stands beside the page, which stays in use', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1280, 'over the page there');
   await start(page, toChatKey);
-  // #1204: from 768px its button is Ask your deputy, last in the header, after the account menu.
-  const header = page.getByRole('banner');
-  const ask = header.getByRole('button', { name: 'Ask your deputy' });
-  await expect(ask).toBeVisible();
-  const account = await header.getByRole('button', { name: /account menu$/ }).boundingBox();
-  const askBox = await ask.boundingBox();
-  if (!account || !askBox) throw new Error('No box.');
-  expect(askBox.x).toBeGreaterThan(account.x + account.width - 1);
-  await expect(
-    page.getByRole('navigation', { name: 'Primary' }).getByRole('button', { name: 'Chat' }),
-  ).toBeHidden();
+  // #1204: from 768px its button is Ask deputy, in the side menu; the bar's Chat is a phone's.
+  await expect(chatButton(page)).toHaveText('Ask deputy');
   await openChat(page);
   const beside = await chatPanel(page).boundingBox();
   const main = await page.getByRole('main').boundingBox();
   if (!beside || !main) throw new Error('No box.');
   expect(main.x + main.width).toBeLessThanOrEqual(beside.x + 1);
-  await press(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'You' }));
-  await expect(page).toHaveURL(/\/profile$/);
+  await press(
+    page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Résumés' }),
+  );
+  await expect(page).toHaveURL(/\/resumes$/);
   await expect(chatPanel(page)).toBeVisible();
   await expectNoHorizontalScroll(page);
 });
