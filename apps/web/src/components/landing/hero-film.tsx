@@ -133,7 +133,7 @@ export function HeroFilm({
                     aria-current={current ? 'step' : undefined}
                     onClick={() => setChapter(index + 1)}
                     className={cn(
-                      'grid min-h-10 content-center gap-1.5 rounded-md text-read-sm whitespace-nowrap transition-colors sm:text-read duration-500 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
+                      'grid min-h-10 content-center gap-1.5 rounded-md text-read-xs whitespace-nowrap transition-colors sm:text-read duration-500 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
                       current ? 'font-semibold' : 'font-medium',
                       night
                         ? current

@@ -8,6 +8,9 @@ const twMerge = extendTailwindMerge({
     theme: {
       shadow: ['control', 'panel'],
       ease: ['settle', 'spring'],
+      // #1226: the reading sizes are font sizes, not colours: without them, a colour class after
+      // `text-read-sm` would remove it.
+      text: ['read', 'read-sm', 'read-xs', 'read-2xs'],
     },
   },
 });
