@@ -128,6 +128,25 @@ test.describe('landing page', () => {
     await expectNoAccessibilityViolations(page);
   });
 
+  // #1221: the day and night toggle put a phone's header on two rows.
+  test('the header is one row, on phones too', async ({ page }) => {
+    const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+    for (const each of [width, ...(width < 640 ? [360] : [])]) {
+      await page.setViewportSize({ width: each, height });
+      const header = page.locator('header');
+      const row = await header.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).minHeight),
+      );
+      await expect
+        .poll(async () => (await header.boundingBox())?.height)
+        .toBeLessThanOrEqual(row + 1);
+      await expect(header.getByRole('button', { name: 'Sign in' })).toBeVisible();
+      await expect(header.getByRole('button', { name: 'Switch to night mode' })).toBeVisible({
+        visible: each >= 640,
+      });
+    }
+  });
+
   test('keeps the header usable with text at 200%', async ({ page }) => {
     // Doubles the root font, so every rem-sized part grows (WCAG 1.4.4). Unlike a browser's
     // text-size setting it leaves the breakpoints where they are, so each device keeps its layout.
