@@ -19,7 +19,7 @@ overrides:
   # Pinned exactly (the alarms runbook) to the first fixed release at least two weeks old, each
   # matching only the affected versions of its own major. For a later fix, change the pin; remove
   # each once its parent's own range starts at the fixed version or later.
-  'hono@>=4.0.0 <4.13.16': 4.13.16
+  'hono@>=4.0.0 <4.13.26': 4.13.26
   '@hono/node-server@>=2.0.0 <2.1.6': 2.1.6
   'fast-uri@>=3.0.0 <3.1.9': 3.1.9
   'ip-address@>=10.0.0 <10.7.4': 10.7.4

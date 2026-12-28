@@ -128,6 +128,44 @@ test.describe('landing page', () => {
     await expectNoAccessibilityViolations(page);
   });
 
+  // #1221: a mode chosen earlier is kept, so a phone needs a way to change it too.
+  test('day and night can be switched at every width, on the public pages too', async ({
+    page,
+  }) => {
+    for (const path of ['/', '/privacy']) {
+      await page.goto(path);
+      await page.locator('#boot-loader').waitFor({ state: 'detached' });
+      // One switch is on show: the header's, or on a phone the footer's.
+      const phone = (page.viewportSize()?.width ?? 0) < 640;
+      const place = page.locator(phone ? 'footer' : 'header').last();
+      await place.getByRole('button', { name: 'Switch to night mode' }).click();
+      await expect(page.locator('[data-mode="night"]')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Switch to day mode' })).toHaveCount(1);
+      await place.getByRole('button', { name: 'Switch to day mode' }).click();
+      await expect(page.locator('[data-mode="day"]')).toBeVisible();
+    }
+  });
+
+  // #1221: the day and night toggle put a phone's header on two rows.
+  test('the header is one row, on phones too', async ({ page }) => {
+    const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+    // From 360px: at 320px the brand and Sign in alone take two rows.
+    for (const each of width < 640 ? [Math.max(width, 360), 360] : [width]) {
+      await page.setViewportSize({ width: each, height });
+      const header = page.locator('header');
+      const row = await header.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).minHeight),
+      );
+      await expect
+        .poll(async () => (await header.boundingBox())?.height)
+        .toBeLessThanOrEqual(row + 1);
+      await expect(header.getByRole('button', { name: 'Sign in' })).toBeVisible();
+      await expect(header.getByRole('button', { name: 'Switch to night mode' })).toBeVisible({
+        visible: each >= 640,
+      });
+    }
+  });
+
   test('keeps the header usable with text at 200%', async ({ page }) => {
     // Doubles the root font, so every rem-sized part grows (WCAG 1.4.4). Unlike a browser's
     // text-size setting it leaves the breakpoints where they are, so each device keeps its layout.
