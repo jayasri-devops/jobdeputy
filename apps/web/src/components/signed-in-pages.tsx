@@ -65,7 +65,7 @@ export function SignedInPage({
   const page = pageAt(path);
   const place = placeAt(path);
   return (
-    <div className="grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)] content-start gap-8">
+    <div className="grid w-full max-w-(--app-content-max) grid-cols-[minmax(0,1fr)] content-start gap-8">
       {place?.tabs && <PlaceTabs label={place.label} tabs={place.pages} path={page.path} />}
       {PAGE_AT[page.path]({ email, profile, onSignedOut })}
       <Chat key={email} email={email} />

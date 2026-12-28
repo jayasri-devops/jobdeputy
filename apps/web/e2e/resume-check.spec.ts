@@ -199,7 +199,7 @@ for (const name of [
     if (!screen) throw new Error(`No screen ${name}`);
     await showScreen(page, screen);
     await expectNoAccessibilityViolations(page);
-    for (const width of [390, 320]) {
+    for (const width of [430, 390, 320]) {
       await page.setViewportSize({ width, height: 640 });
       await expectNoHorizontalScroll(page);
       await expectInside(page);

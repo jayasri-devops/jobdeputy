@@ -169,13 +169,49 @@ test('a draft saved while the app was closed shows on the first load (#889)', as
 test('Today fits every phone, and nothing hides behind the bar', async ({ page }) => {
   test.setTimeout(180_000);
   await show(page, toTodayFull);
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await test.step(`${width}px`, () => expectFits(page, width));
   }
   await test.step('320px, text at 200%', async () => {
     await doubleText(page);
     await expectNoHorizontalScroll(page);
   });
+});
+
+test('the app’s sizes: a 56px header, the page under it, and two panels on an open foldable (#1238)', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await show(page, toTodayFull);
+  const box = async (part: Locator) => {
+    const found = await part.boundingBox();
+    if (!found) throw new Error('It has no box.');
+    return found;
+  };
+  for (const [width, height, sideBySide] of [
+    [430, 932, false],
+    [673, 841, true],
+    [1440, 900, true],
+  ] as const) {
+    await test.step(`${width}px`, async () => {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const header = await box(page.getByRole('banner'));
+      expect(Math.round(header.height)).toBe(56);
+      // The page starts under the header, never behind it, and the content is at most 1280px.
+      const heading = await box(title(page));
+      expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height);
+      expect((await box(page.getByRole('main').locator('> *').first())).width).toBeLessThanOrEqual(
+        1280,
+      );
+      const [todoBox, newsBox] = [
+        await box(section(page, 'To-do')),
+        await box(section(page, 'What’s new')),
+      ];
+      expect(Math.abs(todoBox.y - newsBox.y) < 2).toBe(sideBySide);
+      await expectNoHorizontalScroll(page);
+    });
+  }
 });
 
 test('how many open jobs the search finds, last on the page, and on to Find jobs (#1025)', async ({
@@ -191,7 +227,7 @@ test('how many open jobs the search finds, last on the page, and on to Find jobs
   ).toHaveCount(5);
   await expectNoAccessibilityViolations(page);
   const size = page.viewportSize();
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await test.step(`${width}px`, () => expectFits(page, width));
   }
   await test.step('320px, text at 200%', async () => {

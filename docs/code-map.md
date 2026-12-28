@@ -18,7 +18,7 @@ Tests mirror the source: `apps/<app>/test/<name>.test.ts`, `packages/<pkg>/test/
 | What a crawl fetches or refuses | `apps/worker/src/fetch/` |
 | How jobs are read from a page or board | `apps/worker/src/jobs/` |
 | Which crawled jobs are kept or shown, and why | `apps/worker/src/relevance/` (the code filter, the per-company limit), `apps/worker/src/relevance-worker.ts` (the LLM score, T08d) |
-| UI colours, fonts, and motion | `apps/web/src/styles/tokens.css`, Tailwind's theme (carried over from the round 7 prototype, which stays in the archive repo; [0012](decisions/0012-web-ui-styling-and-testing.md)) |
+| UI colours, fonts, and motion; the app's layout sizes (#1238: `--app-header-height`, `--app-content-max`, `--app-gutter`, `--app-top`, `--app-menu-width`, `--app-menu-closed-width`, `--app-min-content`; `test/layout-sizes.test.ts`) | `apps/web/src/styles/tokens.css`, Tailwind's theme (carried over from the round 7 prototype, which stays in the archive repo; [0012](decisions/0012-web-ui-styling-and-testing.md)) |
 | Words the UI shows | `apps/web/src/copy/en.ts`, read through `@/copy/index.ts` (never inline in components) |
 | Item attributes | the repository **and** `docs/data-model.md` (with a change-log line) |
 | CI permissions | `infra/lib/cicd-stack.ts` |
@@ -114,7 +114,7 @@ The public landing page so far (#14); screens come one at a time. Runs with `pnp
 | `scripts/make-icons.ts`, `scripts/icon-sizes.ts`, `public/icons/` | #304: the store listings' square PNG icons, drawn from `public/jobdeputy-mark.svg` on the paper colour with Playwright's Chromium (`pnpm --filter @jobdeputy/web icons`); committed, and held to their sizes by `test/PublicPages.test.tsx` |
 | `vite.config.ts` | Vite build (React, Tailwind, the `html-copy.ts`, `search-files.ts` and `prerender.ts` plugins, the `@/` alias for `src/`; the gallery page only in `--mode e2e`) and the Vitest setup (happy-dom) |
 | `playwright.config.ts` | browser tests on the built app: all seven devices, or a pull request's (`E2E_DEVICES=pr`); one more try for a failed test in CI |
-| `e2e/devices.ts` | #622: the seven devices, and the tier a pull request runs (every test on desktop Chrome, iPhone and the 320px phone; the iPad for the screenshot proof and look comparisons only) |
+| `e2e/devices.ts` | #622: the seven devices (and #1238's big phone, 430px, for the screenshot proof only), and the tier a pull request runs (every test on desktop Chrome, iPhone and the 320px phone; the iPad for the screenshot proof and look comparisons only) |
 | `e2e/flaky-reporter.ts` | #622: names each test that passed only on its second try in CI (a warning, the run's summary, and `test-results/flaky.txt`, which keeps the report) |
 | `e2e/presses.ts` | #597: a screen's walk that fails ends its error with the page's newest presses and what each landed on (`recordPresses`, `withPresses`, both in `showScreen`), for a click that now and then does nothing |
 | `e2e/still.ts`, `e2e/still.spec.ts` | #896: clicks on a part of the page that moves as it is read (the job's pane above all): `press` (a click once the page, the sheet over it and the target are still), `openFold` (a closed section opened, and seen open), `settled` (the page as read, #597, #650) |

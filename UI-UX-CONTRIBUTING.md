@@ -33,7 +33,7 @@ Read this before any work labelled `ui/ux`: a new screen, a change to one, or a 
 
 ## 4. Every screen must work
 
-- **Sizes:** a 320px phone, a 390px phone, a tablet, and desktop up to very wide screens. No sideways scroll; the header stays one row; nothing is hidden behind the phone's bottom bar; on wide or zoomed-out screens the header, page and footer line up.
+- **Sizes:** a 320px phone, a 390px phone, a 430px phone, an open foldable (about 600–900px), a tablet, and desktop up to very wide screens. The app pages' layout sizes (header height, content width, gutters, the gap under the header, the menu's widths) are the `--app-*` variables in `tokens.css` (#1238): read them, never write a size of your own. No sideways scroll; the header stays one row; nothing is hidden behind the phone's bottom bar; on wide or zoomed-out screens the header, page and footer line up.
 - **Day and night:** every new or changed screen works in both from the start. Check the night screenshots before showing the work.
 - **States:** loading, empty, error, offline, and long text (a long name, a long job title).
 - **Motion:** with reduced motion, animations stop or calm down.

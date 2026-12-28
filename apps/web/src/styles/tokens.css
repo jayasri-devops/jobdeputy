@@ -169,3 +169,29 @@ html[data-boot-mode="night"] #boot-loader {
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
 }
+
+/*
+ * #1238: the app pages' layout sizes, in one place (AWS Cloudscape's technique, our proportions):
+ * every page, the header and the menu read these, so they line up and change together. Layout
+ * only: no colour, font or motion here. Measured sizes (the phone's bar, `--menu-bar-height`;
+ * the header's real height, `--header-offset`) are written by the parts that change them.
+ */
+:root {
+  /* The app's header: its 44px buttons with 6px above and below. */
+  --app-header-height: 3.5rem;
+  /* The page's widest, centred; a page that needs it (a table) sets `none`. */
+  --app-content-max: 80rem;
+  /* Each side: 16px at 320 to 24px at 430 on phones, then up to 40px on large screens. */
+  --app-gutter: clamp(16px, 5vw, 24px);
+  /* Under the header, before the page's title. */
+  --app-top: clamp(20px, 2vw, 24px);
+  /* The side menu, open and closed to its icons (from 768px). */
+  --app-menu-width: 233px;
+  --app-menu-closed-width: 76px;
+  /* The narrowest a card may get, so a 320px phone never squeezes one. */
+  --app-min-content: 280px;
+
+  @media (min-width: 640px) {
+    --app-gutter: clamp(24px, 3.5vw, 40px);
+  }
+}

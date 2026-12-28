@@ -141,7 +141,7 @@ test('the line of jobs left out is accessible, and never wider than a phone', as
   await expect(line).toHaveText(/2 from companies you leave out, 1 posted earlier\. Change them$/);
   await expectNoAccessibilityViolations(page);
   await expectNoHorizontalScroll(page);
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await page.setViewportSize({ width, height: 740 });
     await expect(line).toBeVisible();
     await expectNoHorizontalScroll(page);

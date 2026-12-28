@@ -72,8 +72,9 @@ export function SignedInLayout({
     <div
       data-mode={themed ? mode : undefined}
       className={cn(
-        // #1204: the app's header is slimmer than the landing's (64px), and stays while the page scrolls.
-        report && '[--header-height:4rem]',
+        // #1204, #1238: the app's header is slimmer than the landing's (56px: its 44px buttons with
+        // 6px above and below), and stays while the page scrolls.
+        report && '[--header-height:var(--app-header-height)]',
         // Under md the menu is a bar over the window's foot: the page ends above it (#853).
         // #857: and beside the open chat, on a wide screen (components/chat/chat.tsx).
         'grid min-h-dvh pe-[var(--chat-width,0px)] pb-[var(--menu-bar-height,0px)] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] bg-background',
@@ -92,7 +93,7 @@ export function SignedInLayout({
       <header
         ref={header}
         className={cn(
-          'flex min-h-(--header-height) flex-wrap items-center justify-between gap-x-3 gap-y-1 px-[17px] transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none',
+          'flex min-h-(--header-height) flex-wrap items-center justify-between gap-x-3 gap-y-1 px-(--app-gutter) transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none',
           // As the public pages': clear at the top, frosted with a green edge once the page scrolls.
           report && !scrolled
             ? 'border-line-soft bg-transparent'
@@ -101,14 +102,14 @@ export function SignedInLayout({
           // #408: in the set-up, the home page's floating, frosted header (the brand and Sign out).
           report
             ? // #846: one row on a phone, from 320px: smaller gaps, and at the narrowest less padding.
-              'sticky top-0 z-30 isolate gap-x-1.5 py-1 border-b max-[379px]:gap-x-1 max-[379px]:px-2 sm:gap-x-3 sm:px-[clamp(21px,4vw,55px)]'
+              'sticky top-0 z-30 isolate gap-x-1.5 py-1 border-b max-[379px]:gap-x-1 max-[379px]:px-2 sm:gap-x-3'
             : 'sticky top-3 z-20 py-1.5 mx-3 mt-3 rounded-[36px] border border-line-soft shadow-[0_10px_30px_rgba(55,48,36,0.08)] sm:mx-6 sm:px-6',
           // The menu's column and the page's, as under it.
           menu && 'md:grid md:gap-x-0 md:px-0',
           menu &&
             (closed
-              ? 'md:grid-cols-[76px_minmax(0,1fr)]'
-              : 'md:grid-cols-[minmax(233px,max-content)_minmax(0,1fr)]'),
+              ? 'md:grid-cols-[var(--app-menu-closed-width)_minmax(0,1fr)]'
+              : 'md:grid-cols-[minmax(var(--app-menu-width),max-content)_minmax(0,1fr)]'),
         )}
       >
         {/* #1233: not on the app's pages, which have the one background behind everything. */}
@@ -142,7 +143,7 @@ export function SignedInLayout({
           className={cn(
             'contents',
             menu &&
-              'md:flex md:min-w-0 md:flex-wrap md:items-center md:gap-x-4 md:gap-y-1 md:ps-[calc(max(0px,(100%-1120px)/2)+clamp(21px,4vw,55px))] md:pe-3',
+              'md:flex md:min-w-0 md:flex-wrap md:items-center md:gap-x-4 md:gap-y-1 md:ps-[calc(max(0px,(100%-var(--app-content-max))/2)+var(--app-gutter))] md:pe-3',
           )}
         >
           {/* #1204: search of the app (not in the set-up). */}
@@ -192,7 +193,9 @@ export function SignedInLayout({
           menu
             ? cn(
                 'grid grid-cols-[minmax(0,1fr)] content-start md:content-stretch',
-                closed ? 'md:grid-cols-[76px_minmax(0,1fr)]' : 'md:grid-cols-[233px_minmax(0,1fr)]',
+                closed
+                  ? 'md:grid-cols-[var(--app-menu-closed-width)_minmax(0,1fr)]'
+                  : 'md:grid-cols-[var(--app-menu-width)_minmax(0,1fr)]',
               )
             : 'grid grid-cols-[minmax(0,1fr)]'
         }

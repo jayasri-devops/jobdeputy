@@ -34,7 +34,7 @@ const onTop = (target: Locator) =>
 
 test('on a phone, the menu bar hides nothing of the job’s pane', async ({ page }) => {
   await open(page, 'matches-tailored-below');
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await test.step(`${width}px`, async () => {
       await page.setViewportSize({ width, height: 640 });
       const sheet = pane(page);
@@ -74,7 +74,7 @@ test('a job’s facts fit a phone, with the pay’s note, and are left out when 
   await expect(
     sheet.getByRole('region', { name: 'Skills in the posting' }).getByRole('listitem'),
   ).toHaveText(['TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'Docker', 'Terraform']);
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await page.setViewportSize({ width, height: 640 });
     // Nothing runs past the pane's side.
     await expect
@@ -110,7 +110,7 @@ test('before a résumé, the pane says why a job fits, and an answer changes the
     fit.getByRole('list', { name: 'Not in your profile yet' }).getByRole('listitem'),
   ).toHaveText(['Docker', 'Terraform']);
   await expect(fit.getByText('This job names Docker. Do you have it?')).toBeVisible();
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await page.setViewportSize({ width, height: 640 });
     await expect
       .poll(() => pane(page).evaluate((el) => el.scrollWidth - el.clientWidth))
@@ -172,7 +172,7 @@ test('a posting reads in sections, opened and closed by keyboard, all of it one 
   await expectTapTarget(sheet.getByRole('button', { name: 'Show the whole posting' }));
   await press(more);
   await expect(last).toBeVisible();
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await page.setViewportSize({ width, height: 640 });
     await expect
       .poll(() => sheet.evaluate((el) => el.scrollWidth - el.clientWidth))
