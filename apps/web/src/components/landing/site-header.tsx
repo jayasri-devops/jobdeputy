@@ -65,7 +65,7 @@ export function SiteHeader({
       className={cn(
         // #602: never wider than the page's content (1280px, as the footer's), so a zoomed-out page
         // keeps its logo and buttons over the content, not at the far edges.
-        'sticky top-3 z-20 mx-[max(12px,calc((100%-1280px)/2))] mt-3 flex min-h-(--header-height) flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-[36px] border px-[17px] py-1.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none sm:mx-[max(24px,calc((100%-1280px)/2))] sm:px-6',
+        'sticky top-3 z-20 mx-[max(12px,calc((100%-1280px)/2))] mt-3 flex min-h-(--header-height) flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-[36px] border px-[17px] max-[374px]:px-2 py-1.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none sm:mx-[max(24px,calc((100%-1280px)/2))] sm:px-6',
         // #563: at the top it melts into the page (the hero shows through); once the page
         // scrolls, its frosted surface, shadow and a faint green edge come in.
         // Over the hero's night: no outline, like the other chapters; light words, and once the page
@@ -118,7 +118,9 @@ export function SiteHeader({
         </>
       )}
       <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end-safe gap-2 md:gap-3.5">
-        {toggle}
+        {/* From sm up, as in the set-up's header (#910): beside the brand and Sign in it put a
+            phone's header on two rows. There the switch is in the footer. */}
+        {toggle && <span className="contents max-sm:hidden">{toggle}</span>}
         {!actions ? null : auth ? (
           <>
             <AuthButton

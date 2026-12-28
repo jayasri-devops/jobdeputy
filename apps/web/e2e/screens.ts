@@ -62,6 +62,9 @@ async function chooseNight(page: Page) {
  * the cursor, it would close again once the cursor is moved away for the shot.
  */
 async function openFreeTools(page: Page) {
+  // #1221: after a reload (the night one) the boot loader is back, and the page under it takes no
+  // focus: Enter went to the body, and the menu never opened.
+  await page.locator('#boot-loader').waitFor({ state: 'detached' });
   await page.getByRole('heading', { level: 1 }).waitFor();
   const button = page.getByRole('button', { name: 'Free tools' });
   if (!(await button.isVisible())) return;
