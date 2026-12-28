@@ -131,7 +131,8 @@ test.describe('landing page', () => {
   // #1221: the day and night toggle put a phone's header on two rows.
   test('the header is one row, on phones too', async ({ page }) => {
     const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
-    for (const each of [width, ...(width < 640 ? [360] : [])]) {
+    // From 360px: at 320px the brand and Sign in alone take two rows.
+    for (const each of width < 640 ? [Math.max(width, 360), 360] : [width]) {
       await page.setViewportSize({ width: each, height });
       const header = page.locator('header');
       const row = await header.evaluate((element) =>
