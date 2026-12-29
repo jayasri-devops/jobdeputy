@@ -77,7 +77,10 @@ export function Dashboard({
   const banners = notices.filter((notice) => notice.banner);
   const showActivity = applications.length > 0;
   return (
-    <div ref={root} className="grid w-full max-w-[1120px] content-start gap-4">
+    <div
+      ref={root}
+      className="@container grid w-full max-w-(--app-content-max) content-start gap-4"
+    >
       <Header name={name} isNew={isNew} status={status} after={statusAfter} />
       {banners.map((notice) => (
         <Banner key={notice.key} notice={notice} />
@@ -86,7 +89,8 @@ export function Dashboard({
         <StatRow counts={stageCounts(applications)} weekly={weekly} recent={sentThisWeek} />
       )}
 
-      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      {/* Side by side once the page is wide enough (an open foldable, a tablet, a laptop). */}
+      <div className="grid items-start gap-3 @min-[36rem]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <ToDo today={today} upcoming={upcoming} foot={todoFoot} />
         {/* A notice in the banner isn't said again here. */}
         <WhatsNew notices={notices.filter((notice) => !notice.banner)} />
@@ -96,7 +100,7 @@ export function Dashboard({
         <div
           className={cn(
             'grid items-start gap-3',
-            found && showActivity && 'lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]',
+            found && showActivity && '@min-[36rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]',
           )}
         >
           {found && (

@@ -31,6 +31,18 @@ for (const name of [
       const command = page.getByRole('textbox', { name: 'Command for older versions' });
       expect(await command.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
     }
+    // #1238: its radios and boxes are 24px targets on their own, whatever the space around them
+    // (18px ones failed axe on CI's fonts once the header and gutters changed).
+    const small = await page
+      .getByRole('main')
+      .locator('input[type="radio"], input[type="checkbox"]')
+      .evaluateAll(
+        (all) =>
+          all
+            .map((each) => each.getBoundingClientRect())
+            .filter((box) => box.width > 0 && (box.width < 24 || box.height < 24)).length,
+      );
+    expect(small).toBe(0);
     await expectNoAccessibilityViolations(page);
     await expectNoHorizontalScroll(page);
     await doubleText(page);

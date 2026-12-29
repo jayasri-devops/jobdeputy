@@ -18,7 +18,7 @@ Tests mirror the source: `apps/<app>/test/<name>.test.ts`, `packages/<pkg>/test/
 | What a crawl fetches or refuses | `apps/worker/src/fetch/` |
 | How jobs are read from a page or board | `apps/worker/src/jobs/` |
 | Which crawled jobs are kept or shown, and why | `apps/worker/src/relevance/` (the code filter, the per-company limit), `apps/worker/src/relevance-worker.ts` (the LLM score, T08d) |
-| UI colours, fonts, and motion | `apps/web/src/styles/tokens.css`, Tailwind's theme (carried over from the round 7 prototype, which stays in the archive repo; [0012](decisions/0012-web-ui-styling-and-testing.md)) |
+| UI colours, fonts, and motion; the app's layout sizes (#1238: `--app-header-height`, `--app-content-max`, `--app-gutter`, `--app-top`, `--app-menu-width`, `--app-menu-closed-width`, `--app-min-content`; `test/layout-sizes.test.ts`) | `apps/web/src/styles/tokens.css`, Tailwind's theme (carried over from the round 7 prototype, which stays in the archive repo; [0012](decisions/0012-web-ui-styling-and-testing.md)) |
 | Words the UI shows | `apps/web/src/copy/en.ts`, read through `@/copy/index.ts` (never inline in components) |
 | Item attributes | the repository **and** `docs/data-model.md` (with a change-log line) |
 | CI permissions | `infra/lib/cicd-stack.ts` |

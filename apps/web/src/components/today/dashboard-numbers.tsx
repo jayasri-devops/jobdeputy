@@ -95,7 +95,7 @@ export function StatRow({
     },
   ];
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 xl:grid-cols-5">
+    <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 @min-[22rem]:grid-cols-3 @min-[56rem]:grid-cols-5">
       {stats.map((stat, index) => (
         <li
           key={stat.label}

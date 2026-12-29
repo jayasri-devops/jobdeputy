@@ -50,7 +50,7 @@ const text = page.list;
 /** The Applications tab (#52 PR D): the jobs applied to, each with its stage. */
 export function ApplicationsPage({ pageSize }: { pageSize?: number | undefined }) {
   return (
-    <div className="grid w-full max-w-[1120px] content-start gap-8">
+    <div className="grid w-full max-w-(--app-content-max) content-start gap-8">
       <div className="max-w-[880px]">
         <PageIntro
           id="applications-title"

@@ -124,7 +124,7 @@ test('Applications: on a phone, Undo is above the menu’s bar (#853)', async ({
     page.getByRole('button', { name: `${stage}: stage for ${title} at Acme` });
   const undo = page.getByRole('button', { name: `Undo: ${title} at Acme` });
   const menu = page.getByRole('navigation', { name: 'Primary' });
-  for (const width of [390, 320]) {
+  for (const width of [430, 390, 320]) {
     await test.step(`${width}px`, async () => {
       await page.setViewportSize({ width, height: 640 });
       await button('Applied').click();
